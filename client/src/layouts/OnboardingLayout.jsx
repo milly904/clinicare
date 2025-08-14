@@ -1,0 +1,28 @@
+import Logo from "@/components/Logo";
+import { RiCopyrightFill } from "@remixicon/react";
+import { Outlet } from "react-router";
+
+
+export default function OnboardingLayout() {
+  return (
+    <div className="bg-slate-100 flex flex-col min-h-screen py-5 px-4">
+      <div>
+        <Logo />
+      </div>
+      <div className="flex flex-grow flex-col justify-center items-center px-4">
+        <Outlet />
+      </div>
+      <div>
+        <div className="container mx-auto py-5 px-4">
+          {/* hr line css - divider */}
+          <div className="flex justify-center md:justify-start">
+            <RiCopyrightFill size={18} />
+            <span className="text-sm">
+              {new Date().getUTCFullYear()} Clinicare. All rights reserved.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
